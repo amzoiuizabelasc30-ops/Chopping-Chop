@@ -99,7 +99,7 @@ public class MonsterAI : MonoBehaviour
 
         if (animator != null)
         {
-            animator.applyRootMotion = false;   // the NavMeshAgent moves the monster, not the animation
+            animator.applyRootMotion = false; // the NavMeshAgent moves the monster, not the animation
             CacheAnimatorParameters();
         }
     }
@@ -137,7 +137,7 @@ public class MonsterAI : MonoBehaviour
         }
     }
 
-    // ------------------------------------------------------------------
+    
     // Events from LevelController
 
     void HandleDayStarted(int day)
@@ -209,7 +209,7 @@ public class MonsterAI : MonoBehaviour
                 FacePlayer();
                 if (inBeam && !hitDone)
                 {
-                    ChangeState(State.Frozen);   // saved by the flashlight just in time!
+                    ChangeState(State.Frozen); // saved by the flashlight just in time!
                     break;
                 }
                 if (!hitDone && stateTimer >= attackHitDelay)
@@ -218,7 +218,7 @@ public class MonsterAI : MonoBehaviour
                     if (distance <= attackDistance * 1.3f)
                     {
                         HitPlayer();
-                        return;   // the day restarts; don't do anything else this frame
+                        return; // the day restarts; don't do anything else this frame
                     }
                 }
                 if (stateTimer >= attackDuration) ChangeState(State.Chasing);
@@ -293,7 +293,7 @@ public class MonsterAI : MonoBehaviour
     {
         if (LevelController.Instance != null)
         {
-            LevelController.Instance.PlayerCaught();   // restarts the day → HandleDayStarted resets us
+            LevelController.Instance.PlayerCaught(); // restarts the day -> HandleDayStarted resets us
         }
         else
         {
@@ -302,7 +302,7 @@ public class MonsterAI : MonoBehaviour
         }
     }
 
-    // ------------------------------------------------------------------
+    
     // Movement helpers
 
     void MoveTo(Vector3 target, float speed)
@@ -366,7 +366,7 @@ public class MonsterAI : MonoBehaviour
         return Vector3.Distance(a, b);
     }
 
-    // ------------------------------------------------------------------
+    
     // Visuals
 
     void SetVisible(bool visible)

@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-/// Temporary test player, until the real player from the other branch exists.
+/// TEMPORARY test player for Iza's test scene, until the real player from the other branch exists.
 /// Put it on a Capsule tagged "Player" (it adds a CharacterController). WASD to move.
 
 [RequireComponent(typeof(CharacterController))]
