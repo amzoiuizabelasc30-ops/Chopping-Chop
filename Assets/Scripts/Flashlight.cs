@@ -1,11 +1,10 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-/// <summary>
 /// Put this on a Spot Light that is a child of the player (so it moves with the player).
 /// It points towards the mouse cursor. F turns it on/off.
 /// The monster asks IsInBeam(...) to know if it's being lit up.
-/// </summary>
+
 [RequireComponent(typeof(Light))]
 public class Flashlight : MonoBehaviour
 {
@@ -69,7 +68,7 @@ public class Flashlight : MonoBehaviour
 
         Vector3 flatDir = mousePoint - transform.position;
         flatDir.y = 0f;
-        if (flatDir.sqrMagnitude < 0.01f) return;   // mouse right on the player: keep the old direction
+        if (flatDir.sqrMagnitude < 0.01f) return; // mouse right on the player: keep the old direction
 
         Quaternion target = Quaternion.LookRotation(flatDir) * Quaternion.Euler(tiltDown, 0f, 0f);
         transform.rotation = turnSpeed <= 0f
@@ -85,7 +84,7 @@ public class Flashlight : MonoBehaviour
         if (clickSound != null) clickSound.Play();
     }
 
-    /// <summary>True if the flashlight is on and the point is inside the light cone.</summary>
+    /// True if the flashlight is on and the point is inside the light cone.
     public bool IsInBeam(Vector3 point)
     {
         if (!IsOn) return false;
@@ -94,8 +93,7 @@ public class Flashlight : MonoBehaviour
         Vector3 toPoint = point - origin;
         if (toPoint.magnitude > beam.range) return false;
 
-        // Compare directions "from above" (ignoring height), because the camera looks down
-        // and the light is tilted towards the ground.
+        // Compare directions "from above" (ignoring height), because the camera looks down and the light is tilted towards the ground.
         Vector3 flatForward = Vector3.ProjectOnPlane(transform.forward, Vector3.up);
         Vector3 flatToPoint = Vector3.ProjectOnPlane(toPoint, Vector3.up);
         if (flatForward.sqrMagnitude < 0.0001f || flatToPoint.sqrMagnitude < 0.0001f) return true;

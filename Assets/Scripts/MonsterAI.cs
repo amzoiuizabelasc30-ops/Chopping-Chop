@@ -1,17 +1,16 @@
 using UnityEngine;
 using UnityEngine.AI;
 
-/// <summary>
 /// The forest monster.
 /// - Hidden during the day; appears (jump animation) when night starts.
 /// - Chases the player when they come within range (range + speed change per day).
 /// - Attacks when close. If the hit lands, the day restarts.
 /// - Freezes (like a statue) when the flashlight shines on it, then walks away for a moment.
 ///
-/// Setup: Monster (this script + NavMeshAgent) → child: the monster model with an Animator.
+/// Setup: Monster (this script + NavMeshAgent) -> child: the monster model with an Animator.
 /// Animator parameters used: Speed (Float), Fleeing (Bool), Attack (Trigger), Appear (Trigger),
 /// and optionally AnimSpeed (Float).
-/// </summary>
+
 [RequireComponent(typeof(NavMeshAgent))]
 public class MonsterAI : MonoBehaviour
 {
@@ -100,7 +99,7 @@ public class MonsterAI : MonoBehaviour
 
         if (animator != null)
         {
-            animator.applyRootMotion = false;   // the NavMeshAgent moves the monster, not the animation
+            animator.applyRootMotion = false; // the NavMeshAgent moves the monster, not the animation
             CacheAnimatorParameters();
         }
     }
@@ -138,7 +137,7 @@ public class MonsterAI : MonoBehaviour
         }
     }
 
-    // ------------------------------------------------------------------
+    
     // Events from LevelController
 
     void HandleDayStarted(int day)
@@ -210,7 +209,7 @@ public class MonsterAI : MonoBehaviour
                 FacePlayer();
                 if (inBeam && !hitDone)
                 {
-                    ChangeState(State.Frozen);   // saved by the flashlight just in time!
+                    ChangeState(State.Frozen); // saved by the flashlight just in time!
                     break;
                 }
                 if (!hitDone && stateTimer >= attackHitDelay)
@@ -219,7 +218,7 @@ public class MonsterAI : MonoBehaviour
                     if (distance <= attackDistance * 1.3f)
                     {
                         HitPlayer();
-                        return;   // the day restarts; don't do anything else this frame
+                        return; // the day restarts; don't do anything else this frame
                     }
                 }
                 if (stateTimer >= attackDuration) ChangeState(State.Chasing);
@@ -294,7 +293,7 @@ public class MonsterAI : MonoBehaviour
     {
         if (LevelController.Instance != null)
         {
-            LevelController.Instance.PlayerCaught();   // restarts the day → HandleDayStarted resets us
+            LevelController.Instance.PlayerCaught(); // restarts the day -> HandleDayStarted resets us
         }
         else
         {
@@ -303,7 +302,7 @@ public class MonsterAI : MonoBehaviour
         }
     }
 
-    // ------------------------------------------------------------------
+    
     // Movement helpers
 
     void MoveTo(Vector3 target, float speed)
@@ -367,7 +366,7 @@ public class MonsterAI : MonoBehaviour
         return Vector3.Distance(a, b);
     }
 
-    // ------------------------------------------------------------------
+    
     // Visuals
 
     void SetVisible(bool visible)

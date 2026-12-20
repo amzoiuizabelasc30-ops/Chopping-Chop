@@ -3,9 +3,8 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-/// <summary>
 /// Settings for one day (= one level).
-/// </summary>
+
 [Serializable]
 public class DayConfig
 {
@@ -21,23 +20,21 @@ public class DayConfig
     public float monsterRange = 8f;
 }
 
-/// <summary>
-/// The "brain" of the game: which day it is, how many trees are chopped,
-/// when night starts, and when we can go to the next day.
+/// The "brain" of the game: which day it is, how many trees are chopped, when night starts, and when we can go to the next day.
 ///
 /// Other scripts talk to it like this:
-///   LevelController.Instance.RegisterTreeChopped();   // a tree fell (ChoppableTree)
-///   LevelController.Instance.TryEnterSafeZone();      // player walked into the camp (SafeZone)
-///   LevelController.Instance.PlayerCaught();          // monster caught the player (MonsterAI)
+///   LevelController.Instance.RegisterTreeChopped(); // a tree fell (ChoppableTree)
+///   LevelController.Instance.TryEnterSafeZone(); // player walked into the camp (SafeZone)
+///   LevelController.Instance.PlayerCaught(); // monster caught the player (MonsterAI)
 ///
 /// And they can listen to these events:
-///   LevelController.OnDayStarted        (int day)
-///   LevelController.OnNightStarted      ()
-///   LevelController.OnTreeCountChanged  (int chopped, int goal)
-///   LevelController.OnGoalReached       ()
-///   LevelController.OnPlayerCaught      ()
-///   LevelController.OnGameWon           ()
-/// </summary>
+///   LevelController.OnDayStarted(int day)
+///   LevelController.OnNightStarted()
+///   LevelController.OnTreeCountChanged(int chopped, int goal)
+///   LevelController.OnGoalReached()
+///   LevelController.OnPlayerCaught()
+///   LevelController.OnGameWon()
+
 public class LevelController : MonoBehaviour
 {
     public static LevelController Instance { get; private set; }
@@ -49,6 +46,7 @@ public class LevelController : MonoBehaviour
     public static event Action OnGoalReached;
     public static event Action OnPlayerCaught;
     public static event Action OnGameWon;
+    public static event Action<int> OnSafeZoneDenied; // trees still missing
 
     [Header("Days (one entry per level)")]
     public List<DayConfig> days = new List<DayConfig>
@@ -73,8 +71,8 @@ public class LevelController : MonoBehaviour
     public Key debugNextDayKey = Key.N;
     public Key debugRestartKey = Key.R;
 
-    // ---- Read-only info for other scripts / UI ----
-    public int CurrentDay { get; private set; }          // 1, 2, 3...
+    // Read-only info for other scripts/UI
+    public int CurrentDay { get; private set; } // 1, 2, 3...
     public int TreesChopped { get; private set; }
     public bool IsNight { get; private set; }
     public bool GameWon { get; private set; }
@@ -82,7 +80,7 @@ public class LevelController : MonoBehaviour
     public DayConfig CurrentConfig => days[Mathf.Clamp(CurrentDay - 1, 0, days.Count - 1)];
     public int TreeGoal => CurrentConfig.treeGoal;
     public int TreesLeft => Mathf.Max(0, TreeGoal - TreesChopped);
-    public int NightThreshold => Mathf.CeilToInt(TreeGoal / 2f);   // night at half the goal
+    public int NightThreshold => Mathf.CeilToInt(TreeGoal / 2f); // night at half the goal
     public bool GoalReached => TreesChopped >= TreeGoal;
     public bool IsLastDay => CurrentDay >= days.Count;
 
@@ -125,9 +123,8 @@ public class LevelController : MonoBehaviour
         }
     }
 
-    // ------------------------------------------------------------------
 
-    /// <summary>Starts (or restarts) a day: counter to 0, daylight, player back to spawn.</summary>
+    /// Starts (or restarts) a day: counter to 0, daylight, player back to spawn.
     public void StartDay(int day)
     {
         if (days.Count == 0)
@@ -147,7 +144,7 @@ public class LevelController : MonoBehaviour
         OnTreeCountChanged?.Invoke(TreesChopped, TreeGoal);
     }
 
-    /// <summary>Call this when a tree is chopped down.</summary>
+    /// When a tree is chopped down.
     public void RegisterTreeChopped()
     {
         if (GameWon) return;
@@ -169,14 +166,17 @@ public class LevelController : MonoBehaviour
             OnGoalReached?.Invoke();
         }
     }
-
-    /// <summary>
+    
     /// Call this when the player walks into the camp/SafeZone.
     /// Returns true if they were allowed in (goal reached), false if not.
-    /// </summary>
     public bool TryEnterSafeZone()
     {
-        if (GameWon || !GoalReached) return false;
+        if (GameWon) return false;
+        if (!GoalReached)
+        {
+            OnSafeZoneDenied?.Invoke(TreesLeft);
+            return false;
+        }
 
         if (IsLastDay)
         {
@@ -191,7 +191,7 @@ public class LevelController : MonoBehaviour
         return true;
     }
 
-    /// <summary>Called by the monster when it catches the player: the day starts over.</summary>
+    /// Called by the monster when it catches the player: the day starts over.
     public void PlayerCaught()
     {
         if (GameWon) return;
