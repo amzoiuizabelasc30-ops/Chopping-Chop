@@ -6,7 +6,7 @@ using UnityEngine.AI;
 /// - Hidden during the day; appears (jump animation) when night starts.
 /// - Chases the player when they come within range (range + speed change per day).
 /// - Attacks when close. If the hit lands, the day restarts.
-/// - Runs away for a moment when the flashlight shines on it.
+/// - Freezes (like a statue) when the flashlight shines on it, then walks away for a moment.
 ///
 /// Setup: Monster (this script + NavMeshAgent) → child: the monster model with an Animator.
 /// Animator parameters used: Speed (Float), Fleeing (Bool), Attack (Trigger), Appear (Trigger),
@@ -15,7 +15,7 @@ using UnityEngine.AI;
 [RequireComponent(typeof(NavMeshAgent))]
 public class MonsterAI : MonoBehaviour
 {
-    public enum State { Hidden, Appearing, Idle, Chasing, Attacking, Fleeing, Returning }
+    public enum State { Hidden, Appearing, Idle, Chasing, Attacking, Frozen, Fleeing, Returning }
 
     [Header("References (left empty = found automatically)")]
     public Transform player;
@@ -38,6 +38,12 @@ public class MonsterAI : MonoBehaviour
     public float loseInterestMultiplier = 1.5f;
 
     [Header("Flashlight reaction")]
+    [Tooltip("Seconds the monster stays frozen when the flashlight hits it.")]
+    public float freezeDuration = 3f;
+    [Tooltip("After the freeze: walk away for a bit (on), or go straight back to hunting (off).")]
+    public bool walkAwayAfterFreeze = true;
+    [Tooltip("Seconds after a freeze when the light can't freeze it again (so it can't be frozen forever).")]
+    public float freezeImmunity = 1.5f;
     public float fleeDuration = 2.5f;
     public float fleeDistance = 8f;
     public float fleeSpeedMultiplier = 1.3f;
@@ -66,6 +72,7 @@ public class MonsterAI : MonoBehaviour
     Vector3 homePosition;
     Quaternion homeRotation;
     float stateTimer;
+    float immuneUntil;
     bool hitDone;
     bool warnedNoNavMesh;
 
@@ -74,7 +81,8 @@ public class MonsterAI : MonoBehaviour
     static readonly int AttackHash = Animator.StringToHash("Attack");
     static readonly int AppearHash = Animator.StringToHash("Appear");
     static readonly int AnimSpeedHash = Animator.StringToHash("AnimSpeed");
-    bool hasSpeed, hasFleeing, hasAttack, hasAppear, hasAnimSpeed;
+    static readonly int FrozenHash = Animator.StringToHash("Frozen");
+    bool hasSpeed, hasFleeing, hasAttack, hasAppear, hasAnimSpeed, hasFrozen;
 
     public State CurrentState => state;
 
@@ -175,7 +183,9 @@ public class MonsterAI : MonoBehaviour
     void Think()
     {
         float distance = FlatDistance(transform.position, player.position);
-        bool inBeam = flashlight != null && flashlight.IsInBeam(transform.position + Vector3.up);
+        bool inBeam = Time.time >= immuneUntil
+                      && flashlight != null
+                      && flashlight.IsInBeam(transform.position + Vector3.up);
         stateTimer += Time.deltaTime;
 
         switch (state)
@@ -185,12 +195,12 @@ public class MonsterAI : MonoBehaviour
                 break;
 
             case State.Idle:
-                if (inBeam) ChangeState(State.Fleeing);
+                if (inBeam) ChangeState(State.Frozen);
                 else if (distance <= detectRange) ChangeState(State.Chasing);
                 break;
 
             case State.Chasing:
-                if (inBeam) ChangeState(State.Fleeing);
+                if (inBeam) ChangeState(State.Frozen);
                 else if (distance <= attackDistance) ChangeState(State.Attacking);
                 else if (distance > detectRange * loseInterestMultiplier) ChangeState(State.Returning);
                 else MoveTo(player.position, chaseSpeed);
@@ -200,7 +210,7 @@ public class MonsterAI : MonoBehaviour
                 FacePlayer();
                 if (inBeam && !hitDone)
                 {
-                    ChangeState(State.Fleeing);   // saved by the flashlight just in time!
+                    ChangeState(State.Frozen);   // saved by the flashlight just in time!
                     break;
                 }
                 if (!hitDone && stateTimer >= attackHitDelay)
@@ -215,12 +225,20 @@ public class MonsterAI : MonoBehaviour
                 if (stateTimer >= attackDuration) ChangeState(State.Chasing);
                 break;
 
+            case State.Frozen:
+                if (stateTimer >= freezeDuration)
+                {
+                    immuneUntil = Time.time + freezeImmunity;
+                    ChangeState(walkAwayAfterFreeze ? State.Fleeing : State.Idle);
+                }
+                break;
+
             case State.Fleeing:
                 if (stateTimer >= fleeDuration) ChangeState(State.Idle);   // then it comes back for you...
                 break;
 
             case State.Returning:
-                if (inBeam) ChangeState(State.Fleeing);
+                if (inBeam) ChangeState(State.Frozen);
                 else if (distance <= detectRange) ChangeState(State.Chasing);
                 else if (agent.enabled && !agent.pathPending && agent.remainingDistance <= agent.stoppingDistance + 0.1f)
                     ChangeState(State.Idle);
@@ -233,8 +251,15 @@ public class MonsterAI : MonoBehaviour
         state = newState;
         stateTimer = 0f;
 
+        // Frozen = the animation itself stops too (like a statue). Every other state plays normally.
+        if (animator != null) animator.speed = newState == State.Frozen ? 0f : 1f;
+
         switch (newState)
         {
+            case State.Frozen:
+                Stop();
+                break;
+
             case State.Hidden:
             case State.Idle:
                 Stop();
@@ -359,6 +384,7 @@ public class MonsterAI : MonoBehaviour
         float speed = agent.enabled ? agent.velocity.magnitude : 0f;
         if (hasSpeed) animator.SetFloat(SpeedHash, speed);
         if (hasFleeing) animator.SetBool(FleeingHash, state == State.Fleeing);
+        if (hasFrozen) animator.SetBool(FrozenHash, state == State.Frozen);
         if (hasAnimSpeed)
         {
             float animSpeed = speed > 0.1f ? Mathf.Clamp(speed / animReferenceSpeed, 0.6f, 2f) : 1f;
@@ -380,6 +406,7 @@ public class MonsterAI : MonoBehaviour
             else if (p.nameHash == AttackHash) hasAttack = true;
             else if (p.nameHash == AppearHash) hasAppear = true;
             else if (p.nameHash == AnimSpeedHash) hasAnimSpeed = true;
+            else if (p.nameHash == FrozenHash) hasFrozen = true;
         }
     }
 

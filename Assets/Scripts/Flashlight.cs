@@ -2,8 +2,9 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 /// <summary>
-/// Put this on a Spot Light that is a child of the player (so it points where the player faces).
-/// F turns it on/off. The monster asks IsInBeam(...) to know if it's being lit up.
+/// Put this on a Spot Light that is a child of the player (so it moves with the player).
+/// It points towards the mouse cursor. F turns it on/off.
+/// The monster asks IsInBeam(...) to know if it's being lit up.
 /// </summary>
 [RequireComponent(typeof(Light))]
 public class Flashlight : MonoBehaviour
@@ -11,6 +12,18 @@ public class Flashlight : MonoBehaviour
     [Tooltip("Reads the F key here. Turn OFF if the player's Input Actions call Toggle() instead, or F will toggle twice.")]
     public bool readFKeyDirectly = true;
     public bool startOn = false;
+
+    [Header("Aim at the mouse")]
+    [Tooltip("On = the beam points towards the mouse cursor. Off = it points where the player faces.")]
+    public bool followMouse = true;
+    [Tooltip("Left empty = uses the Main Camera.")]
+    public Camera aimCamera;
+    [Tooltip("Height of the ground the cursor is 'pointing at' (usually 0).")]
+    public float groundHeight = 0f;
+    [Tooltip("How much the beam tilts down towards the ground, in degrees.")]
+    public float tiltDown = 15f;
+    [Tooltip("How fast the beam turns towards the mouse. 0 = instantly.")]
+    public float turnSpeed = 20f;
 
     [Tooltip("Extra degrees of 'forgiveness' so the beam doesn't have to hit the monster perfectly.")]
     public float extraAngle = 5f;
@@ -38,6 +51,30 @@ public class Flashlight : MonoBehaviour
     {
         if (readFKeyDirectly && Keyboard.current != null && Keyboard.current.fKey.wasPressedThisFrame)
             Toggle();
+    }
+
+    // LateUpdate runs after the player has moved and turned, so the beam always wins.
+    void LateUpdate()
+    {
+        if (!followMouse || Mouse.current == null) return;
+
+        Camera cam = aimCamera != null ? aimCamera : Camera.main;
+        if (cam == null) return;
+
+        // Where does the mouse touch the ground?
+        Ray ray = cam.ScreenPointToRay(Mouse.current.position.ReadValue());
+        Plane ground = new Plane(Vector3.up, new Vector3(0f, groundHeight, 0f));
+        if (!ground.Raycast(ray, out float enter)) return;
+        Vector3 mousePoint = ray.GetPoint(enter);
+
+        Vector3 flatDir = mousePoint - transform.position;
+        flatDir.y = 0f;
+        if (flatDir.sqrMagnitude < 0.01f) return;   // mouse right on the player: keep the old direction
+
+        Quaternion target = Quaternion.LookRotation(flatDir) * Quaternion.Euler(tiltDown, 0f, 0f);
+        transform.rotation = turnSpeed <= 0f
+            ? target
+            : Quaternion.Slerp(transform.rotation, target, turnSpeed * Time.deltaTime);
     }
 
     public void Toggle() => SetOn(!IsOn);

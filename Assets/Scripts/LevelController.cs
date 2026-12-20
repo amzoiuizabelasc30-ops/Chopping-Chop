@@ -67,8 +67,11 @@ public class LevelController : MonoBehaviour
     public Transform playerSpawnPoint;
 
     [Header("Debug")]
-    [Tooltip("T = chop a tree, N = finish the day, R = restart the day. Turn off for the final build.")]
+    [Tooltip("Test keys: chop a tree / finish the day / restart the day. Turn OFF for the final build.")]
     public bool debugKeys = true;
+    public Key debugChopKey = Key.Space;
+    public Key debugNextDayKey = Key.N;
+    public Key debugRestartKey = Key.R;
 
     // ---- Read-only info for other scripts / UI ----
     public int CurrentDay { get; private set; }          // 1, 2, 3...
@@ -113,9 +116,9 @@ public class LevelController : MonoBehaviour
     {
         if (!debugKeys || Keyboard.current == null) return;
 
-        if (Keyboard.current.tKey.wasPressedThisFrame) RegisterTreeChopped();
-        if (Keyboard.current.rKey.wasPressedThisFrame) StartDay(CurrentDay);
-        if (Keyboard.current.nKey.wasPressedThisFrame)
+        if (Keyboard.current[debugChopKey].wasPressedThisFrame) RegisterTreeChopped();
+        if (Keyboard.current[debugRestartKey].wasPressedThisFrame) StartDay(CurrentDay);
+        if (Keyboard.current[debugNextDayKey].wasPressedThisFrame)
         {
             while (!GoalReached) RegisterTreeChopped();
             TryEnterSafeZone();

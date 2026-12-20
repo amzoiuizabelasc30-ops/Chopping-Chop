@@ -1,0 +1,70 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &3445407355018939855
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5855173736638709837}
+  - component: {fileID: 7289919647046341716}
+  m_Layer: 0
+  m_Name: DayNightCycle
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5855173736638709837
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3445407355018939855}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 4.71239, y: -0.5, z: 5.01935}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7289919647046341716
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3445407355018939855}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b43f69fa68d7e7e458046e6b2b5f179a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DayNightCycle
+  sun: {fileID: 0}
+  dayRotation: {x: 50, y: -30, z: 0}
+  nightRotation: {x: 35, y: 150, z: 0}
+  dayColor: {r: 1, g: 0.95, b: 0.84, a: 1}
+  nightColor: {r: 0.45, g: 0.55, b: 0.9, a: 1}
+  dayIntensity: 1.2
+  nightIntensity: 0.06
+  controlAmbient: 1
+  daySky: {r: 0.75, g: 0.8, b: 0.9, a: 1}
+  dayEquator: {r: 0.6, g: 0.62, b: 0.66, a: 1}
+  dayGround: {r: 0.35, g: 0.33, b: 0.3, a: 1}
+  nightSky: {r: 0.05, g: 0.07, b: 0.14, a: 1}
+  nightEquator: {r: 0.03, g: 0.04, b: 0.08, a: 1}
+  nightGround: {r: 0.01, g: 0.01, b: 0.03, a: 1}
+  daySkyboxExposure: 1
+  nightSkyboxExposure: 0.1
+  controlFog: 1
+  dayFogColor: {r: 0.8, g: 0.85, b: 0.9, a: 1}
+  nightFogColor: {r: 0.02, g: 0.03, b: 0.06, a: 1}
+  dayFogDensity: 0.002
+  nightFogDensity: 0.03
+  nightVolume: {fileID: 0}
+  nightLights: []
+  transitionDuration: 4
