@@ -3,9 +3,8 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-/// <summary>
 /// Settings for one day (= one level).
-/// </summary>
+
 [Serializable]
 public class DayConfig
 {
@@ -21,7 +20,6 @@ public class DayConfig
     public float monsterRange = 8f;
 }
 
-/// <summary>
 /// The "brain" of the game: which day it is, how many trees are chopped,
 /// when night starts, and when we can go to the next day.
 ///
@@ -37,7 +35,7 @@ public class DayConfig
 ///   LevelController.OnGoalReached       ()
 ///   LevelController.OnPlayerCaught      ()
 ///   LevelController.OnGameWon           ()
-/// </summary>
+
 public class LevelController : MonoBehaviour
 {
     public static LevelController Instance { get; private set; }

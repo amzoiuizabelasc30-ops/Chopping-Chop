@@ -1,11 +1,10 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-/// <summary>
-/// Put this on a Spot Light that is a child of the player (so it moves with the player).
+/// On a Spot Light that is a child of the player (so it moves with the player).
 /// It points towards the mouse cursor. F turns it on/off.
 /// The monster asks IsInBeam(...) to know if it's being lit up.
-/// </summary>
+
 [RequireComponent(typeof(Light))]
 public class Flashlight : MonoBehaviour
 {

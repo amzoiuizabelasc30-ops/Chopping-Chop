@@ -1,17 +1,16 @@
 using UnityEngine;
 using UnityEngine.AI;
 
-/// <summary>
 /// The forest monster.
 /// - Hidden during the day; appears (jump animation) when night starts.
 /// - Chases the player when they come within range (range + speed change per day).
 /// - Attacks when close. If the hit lands, the day restarts.
 /// - Freezes (like a statue) when the flashlight shines on it, then walks away for a moment.
 ///
-/// Setup: Monster (this script + NavMeshAgent) → child: the monster model with an Animator.
+/// Setup: Monster (this script + NavMeshAgent) -> child: the monster model with an Animator.
 /// Animator parameters used: Speed (Float), Fleeing (Bool), Attack (Trigger), Appear (Trigger),
 /// and optionally AnimSpeed (Float).
-/// </summary>
+
 [RequireComponent(typeof(NavMeshAgent))]
 public class MonsterAI : MonoBehaviour
 {
