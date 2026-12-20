@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1714818905756474282
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6530890039903431030}
+  - component: {fileID: 7690047937721905005}
+  m_Layer: 0
+  m_Name: AudioManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6530890039903431030
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1714818905756474282}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 114.62793, y: 0.00001, z: -169.12201}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7690047937721905005
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1714818905756474282}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb623fbdeca1d0c4481a3df0fa15b695, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AudioManager
+  dayMusic: {fileID: 8300000, guid: 716c045c9201f4e48a19358ec0ccaf17, type: 3}
+  nightMusic: {fileID: 8300000, guid: 9e6fff8a5031e8848917909e9fe16e4b, type: 3}
+  musicVolume: 0.3
+  dayAmbience: {fileID: 0}
+  nightAmbience: {fileID: 0}
+  ambienceVolume: 0.6
+  crossfadeTime: 3
+  owlSounds:
+  - {fileID: 8300000, guid: 74da8f77ca00cfd498859d0f8a862ec0, type: 3}
+  owlVolume: 0.6
+  owlMinDelay: 8
+  owlMaxDelay: 20
+  nightStartGrowl: {fileID: 8300000, guid: 7e1dd9d683a4a1149ad8d2e7226e223f, type: 3}
+  growlVolume: 1
+  caughtSound: {fileID: 8300000, guid: 7e1dd9d683a4a1149ad8d2e7226e223f, type: 3}
+  chopSounds:
+  - {fileID: 8300000, guid: c018592e77769d343931d5cf22a9afc7, type: 3}
+  treeFallSounds:
+  - {fileID: 8300000, guid: 90c62496668b89749b2792cbcb0c71a2, type: 3}
+  treeVolume: 1
+  autoTreeFallSound: 1
+  newDaySound: {fileID: 0}
+  goalReachedSound: {fileID: 0}
+  winSound: {fileID: 0}
+  levelSoundVolume: 0.8

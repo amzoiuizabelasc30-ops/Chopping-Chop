@@ -402,6 +402,7 @@ GameObject:
   - component: {fileID: 325919017}
   - component: {fileID: 325919021}
   - component: {fileID: 325919020}
+  - component: {fileID: 325919022}
   m_Layer: 0
   m_Name: TestPlayerMove
   m_TagString: Player
@@ -522,6 +523,14 @@ CharacterController:
   m_SkinWidth: 0.08
   m_MinMoveDistance: 0.001
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!81 &325919022
+AudioListener:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 325919016}
+  m_Enabled: 1
 --- !u!1 &330585543
 GameObject:
   m_ObjectHideFlags: 0
@@ -532,7 +541,6 @@ GameObject:
   m_Component:
   - component: {fileID: 330585546}
   - component: {fileID: 330585545}
-  - component: {fileID: 330585544}
   - component: {fileID: 330585547}
   m_Layer: 0
   m_Name: Main Camera
@@ -541,14 +549,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!81 &330585544
-AudioListener:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 330585543}
-  m_Enabled: 1
 --- !u!20 &330585545
 Camera:
   m_ObjectHideFlags: 0
@@ -3010,6 +3010,63 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b98ce479e9308ea46a40721c18cd5ed8, type: 3}
+--- !u!1001 &8693704303630657633
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1714818905756474282, guid: 0bc1b82a225e6c64aa33fefb4a6d7307, type: 3}
+      propertyPath: m_Name
+      value: AudioManager
+      objectReference: {fileID: 0}
+    - target: {fileID: 6530890039903431030, guid: 0bc1b82a225e6c64aa33fefb4a6d7307, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 114.62793
+      objectReference: {fileID: 0}
+    - target: {fileID: 6530890039903431030, guid: 0bc1b82a225e6c64aa33fefb4a6d7307, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.00001
+      objectReference: {fileID: 0}
+    - target: {fileID: 6530890039903431030, guid: 0bc1b82a225e6c64aa33fefb4a6d7307, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -169.12201
+      objectReference: {fileID: 0}
+    - target: {fileID: 6530890039903431030, guid: 0bc1b82a225e6c64aa33fefb4a6d7307, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6530890039903431030, guid: 0bc1b82a225e6c64aa33fefb4a6d7307, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6530890039903431030, guid: 0bc1b82a225e6c64aa33fefb4a6d7307, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6530890039903431030, guid: 0bc1b82a225e6c64aa33fefb4a6d7307, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6530890039903431030, guid: 0bc1b82a225e6c64aa33fefb4a6d7307, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6530890039903431030, guid: 0bc1b82a225e6c64aa33fefb4a6d7307, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6530890039903431030, guid: 0bc1b82a225e6c64aa33fefb4a6d7307, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 0bc1b82a225e6c64aa33fefb4a6d7307, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -3027,3 +3084,4 @@ SceneRoots:
   - {fileID: 1553505103}
   - {fileID: 1259851860}
   - {fileID: 1429840342}
+  - {fileID: 8693704303630657633}
