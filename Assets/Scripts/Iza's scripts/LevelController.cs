@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -64,6 +65,10 @@ public class LevelController : MonoBehaviour
     [Tooltip("Where the player is placed at the start of every day (e.g. the camp's spawn point).")]
     public Transform playerSpawnPoint;
 
+    [Header("Caught by the monster")]
+    [Tooltip("Seconds to wait after being caught (so the death animation can play) before the day restarts.")]
+    public float caughtRestartDelay = 2f;
+
     [Header("Debug")]
     [Tooltip("Test keys: chop a tree / finish the day / restart the day. Turn OFF for the final build.")]
     public bool debugKeys = true;
@@ -76,6 +81,8 @@ public class LevelController : MonoBehaviour
     public int TreesChopped { get; private set; }
     public bool IsNight { get; private set; }
     public bool GameWon { get; private set; }
+    bool restartingDay;
+    public bool IsRestartingDay => restartingDay;
 
     public DayConfig CurrentConfig => days[Mathf.Clamp(CurrentDay - 1, 0, days.Count - 1)];
     public int TreeGoal => CurrentConfig.treeGoal;
@@ -133,6 +140,9 @@ public class LevelController : MonoBehaviour
             return;
         }
 
+        StopAllCoroutines();
+        restartingDay = false;
+
         CurrentDay = Mathf.Clamp(day, 1, days.Count);
         TreesChopped = 0;
         IsNight = false;
@@ -171,7 +181,7 @@ public class LevelController : MonoBehaviour
     /// Returns true if they were allowed in (goal reached), false if not.
     public bool TryEnterSafeZone()
     {
-        if (GameWon) return false;
+        if (GameWon || restartingDay) return false;
         if (!GoalReached)
         {
             OnSafeZoneDenied?.Invoke(TreesLeft);
@@ -194,9 +204,16 @@ public class LevelController : MonoBehaviour
     /// Called by the monster when it catches the player: the day starts over.
     public void PlayerCaught()
     {
-        if (GameWon) return;
+        if (GameWon || restartingDay) return;
+        restartingDay = true;
         Debug.Log("[LevelController] The monster caught you! Restarting the day.");
         OnPlayerCaught?.Invoke();
+        StartCoroutine(RestartDayAfterDelay());
+    }
+
+    IEnumerator RestartDayAfterDelay()
+    {
+        yield return new WaitForSeconds(caughtRestartDelay);
         StartDay(CurrentDay);
     }
 
