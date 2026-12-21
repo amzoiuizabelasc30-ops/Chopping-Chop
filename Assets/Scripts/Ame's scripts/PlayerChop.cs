@@ -62,8 +62,10 @@ public class PlayerChop : MonoBehaviour
         if (tree != null)
         {
             tree.TakeHit(axePower);
+            if (AudioManager.Instance != null) AudioManager.Instance.PlayChop();
         }
     }
+
 
     ChoppableTree FindTreeInFront()
     {
