@@ -173,7 +173,9 @@ public class MonsterAI : MonoBehaviour
 
     void Update()
     {
-        if (state != State.Hidden && player != null)
+        bool dayRestarting = LevelController.Instance != null && LevelController.Instance.IsRestartingDay;
+
+        if (state != State.Hidden && player != null && !dayRestarting)
             Think();
 
         UpdateAnimator();
