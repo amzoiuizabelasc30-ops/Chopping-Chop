@@ -3109,6 +3109,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1021349895}
     - target: {fileID: 9026099496030643735, guid: b98ce479e9308ea46a40721c18cd5ed8, type: 3}
+      propertyPath: debugKeys
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9026099496030643735, guid: b98ce479e9308ea46a40721c18cd5ed8, type: 3}
       propertyPath: playerSpawnPoint
       value: 
       objectReference: {fileID: 970506453}
