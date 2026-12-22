@@ -2,15 +2,12 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.AI;
 
-// =====================================================================
+
 // ChoppableTree
-// ---------------------------------------------------------------------
-// Put this on the ROOT of the ChristmasTree prefab
-// (the root also has the Capsule Collider and is on the "Trees" layer).
-//
+
 // Every hit shakes the tree. After enough hits the tree falls away from
 // the player, tells the LevelController, and disappears.
-// =====================================================================
+
 public class ChoppableTree : MonoBehaviour
 {
     [Header("Chopping")]
@@ -19,7 +16,7 @@ public class ChoppableTree : MonoBehaviour
     [Header("Effects")]
     [SerializeField] float shakeAmount = 0.08f;
     [SerializeField] float fallDuration = 0.7f;
-    [SerializeField] GameObject hitVFX;           // optional particle prefab (like in the L2_5 slides)
+    [SerializeField] GameObject hitVFX;           
 
     private int hitsTaken = 0;
     private bool isChopped = false;
@@ -30,7 +27,7 @@ public class ChoppableTree : MonoBehaviour
 
         hitsTaken += power;
 
-        // Optional particles (e.g. wood chips / snow)
+    
         if (hitVFX != null)
         {
             Instantiate(hitVFX, transform.position + Vector3.up, Quaternion.identity);

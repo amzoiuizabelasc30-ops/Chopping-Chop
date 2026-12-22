@@ -1,16 +1,14 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-// =====================================================================
+
 // PlayerChop
-// ---------------------------------------------------------------------
+
 // Left click (action "Attack") = swing the axe.
 // Plays the "Chop" animation, and a moment later (when the axe "lands")
 // hits the closest tree in front of the player.
-//
-// Put this on the "Player" root object (next to PlayerInputController).
-// The Player Input component (Send Messages) calls OnAttack here.
-// =====================================================================
+
+
 public class PlayerChop : MonoBehaviour
 {
     [Header("Chopping")]
@@ -19,7 +17,7 @@ public class PlayerChop : MonoBehaviour
     [SerializeField] float chopCooldown = 0.6f;   // seconds between two swings
     [SerializeField] float hitDelay = 0.25f;      // seconds into the animation when the axe hits
     [SerializeField] int axePower = 1;            // damage per hit
-    [SerializeField] LayerMask treeLayers;        // set this to "Trees" in the Inspector
+    [SerializeField] LayerMask treeLayers;       
 
     [Header("References")]
     [SerializeField] Animator animator;           // the Animator on the model (child)
@@ -37,7 +35,7 @@ public class PlayerChop : MonoBehaviour
         }
     }
 
-    // Action "Attack" (left mouse click) -> Unity calls OnAttack
+    // Action "Attack" (left mouse click) -> calls OnAttack
     public void OnAttack(InputValue value)
     {
         if (!value.isPressed) return;                                   // only on press
@@ -51,8 +49,8 @@ public class PlayerChop : MonoBehaviour
             animator.SetTrigger("Chop");
         }
 
-        // Wait a little so the tree reacts when the axe actually touches it
-        // (Invoke, like the LevelController in the collisions slides)
+        // Wait a little so the tree reacts when the hit actually touches it
+      
         Invoke(nameof(HitTree), hitDelay);
     }
 

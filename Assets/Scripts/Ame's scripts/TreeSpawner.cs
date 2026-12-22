@@ -1,29 +1,28 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// =====================================================================
+
 // TreeSpawner
-// ---------------------------------------------------------------------
+
 // At the start of every day (LevelController.OnDayStarted) it removes the
 // old trees and places new ones at random spots on the ground:
 //   amount = today's tree goal + extraTrees
-//
+
 // It avoids: the camp, other trees, and anything with a collider
 // (borders, tent, rocks...).
-//
-// Put it on an empty GameObject "TreeSpawner" in the MIDDLE of the forest.
-// =====================================================================
+
+
 public class TreeSpawner : MonoBehaviour
 {
     [Header("What to spawn")]
-    [SerializeField] GameObject[] treePrefabs;          // one or more ChristmasTree prefabs
+    [SerializeField] GameObject[] treePrefabs;          // one or more Christmas Trees
 
     [Header("How many")]
-    [SerializeField] int extraTrees = 4;                // trees = goal + extraTrees
+    [SerializeField] int extraTrees = 4;                // trees = goal + extra trees
 
     [Header("Where (a rectangle around this object)")]
-    [SerializeField] float areaWidth = 60f;             // X size
-    [SerializeField] float areaLength = 60f;            // Z size
+    [SerializeField] float areaWidth = 60f;             
+    [SerializeField] float areaLength = 60f;           
     [SerializeField] float minDistanceBetweenTrees = 3f;
     [SerializeField] LayerMask groundLayer;             // set to "Ground"
 
@@ -67,6 +66,7 @@ public class TreeSpawner : MonoBehaviour
         int attempts = 0;
         // Try random spots until we have enough trees
         // (the attempts limit stops an endless loop if the area is too full)
+
         while (spawnedTrees.Count < amount && attempts < amount * 50)
         {
             attempts++;
@@ -100,7 +100,7 @@ public class TreeSpawner : MonoBehaviour
         spawnedTrees.Clear();
     }
 
-    // Picks a random X/Z and finds the ground height with a Raycast from above
+    // Picks a random X/Z and finds the ground height 
     bool TryGetRandomGroundPoint(out Vector3 point)
     {
         float x = transform.position.x + Random.Range(-areaWidth / 2f, areaWidth / 2f);
@@ -120,20 +120,20 @@ public class TreeSpawner : MonoBehaviour
 
     bool IsGoodSpot(Vector3 position)
     {
-        // 1) Not in the camp area
+        // Not in the camp area
         if (camp != null)
         {
             Vector3 flatCamp = new Vector3(camp.position.x, position.y, camp.position.z);
             if (Vector3.Distance(position, flatCamp) < campClearRadius) return false;
         }
 
-        // 2) Not too close to another tree
+        // Not too close to another tree
         foreach (GameObject other in spawnedTrees)
         {
             if (Vector3.Distance(position, other.transform.position) < minDistanceBetweenTrees) return false;
         }
 
-        // 3) No other collider there (borders, tent, rocks...). The ground itself is ignored.
+        // No other collider there (borders, tent, rocks...) The ground itself is ignored.
         Vector3 checkCenter = position + Vector3.up * (obstacleCheckRadius + 0.2f);
         if (Physics.CheckSphere(checkCenter, obstacleCheckRadius, ~groundLayer, QueryTriggerInteraction.Ignore))
             return false;
@@ -141,7 +141,7 @@ public class TreeSpawner : MonoBehaviour
         return true;
     }
 
-    // Green rectangle = spawn area, cyan circle = camp free zone (Scene view)
+    // Green rectangle = spawn area, cyan circle = camp free zone 
     void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.green;

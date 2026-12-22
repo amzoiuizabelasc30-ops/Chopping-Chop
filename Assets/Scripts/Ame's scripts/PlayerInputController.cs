@@ -1,29 +1,23 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-// =====================================================================
+
 // PlayerInputController
-// ---------------------------------------------------------------------
-// Moves the player with WASD (Input System, like in the L2_2 slides)
+
+// Moves the player with WASD 
 // and plays the idle / walk / die animations.
 // (Chopping is in its own script, PlayerChop: one script = one job.)
-//
-// Put this on the "Player" root object, together with:
-//   - Player Input  (Actions = InputSystem_Actions, Behavior = Send Messages)
-//   - Rigidbody
-//   - Capsule Collider
-// The 3D model (with the Animator) is a CHILD of Player.
-//
+
 // Works with LevelController:
 //   - OnPlayerCaught -> plays the death animation
 //   - OnDayStarted   -> player is alive again (LevelController moves him to the spawn point)
-// =====================================================================
+
 [RequireComponent(typeof(Rigidbody))]
 public class PlayerInputController : MonoBehaviour
 {
     [Header("Movement")]
-    [SerializeField] float speed = 5f;          // units per second
-    [SerializeField] float turnSpeed = 720f;    // degrees per second
+    [SerializeField] float speed = 5f;          
+    [SerializeField] float turnSpeed = 720f;    
 
     [Header("References")]
     [SerializeField] Animator animator;         // the Animator on the model (child)
@@ -39,7 +33,6 @@ public class PlayerInputController : MonoBehaviour
     {
         rb = GetComponent<Rigidbody>();
 
-        // If we forgot to drag the Animator in, look for it in the children (the model)
         if (animator == null)
         {
             animator = GetComponentInChildren<Animator>();
@@ -52,8 +45,7 @@ public class PlayerInputController : MonoBehaviour
         }
     }
 
-    // Listen to the LevelController events (made by the teammate)
-    void OnEnable()
+    // Listen to the LevelController events
     {
         LevelController.OnPlayerCaught += Die;
         LevelController.OnDayStarted += HandleDayStarted;
@@ -65,7 +57,7 @@ public class PlayerInputController : MonoBehaviour
         LevelController.OnDayStarted -= HandleDayStarted;
     }
 
-    // Physics movement goes in FixedUpdate (runs at a fixed rate, good for Rigidbody)
+    // Physics movement goes in FixedUpdate 
     void FixedUpdate()
     {
         Move();
@@ -80,10 +72,10 @@ public class PlayerInputController : MonoBehaviour
             return;
         }
 
-        // W/S give move.y = 1/-1 -> forward/back
-        // A/D give move.x = -1/1 -> left/right
-        // "Forward" = the way the camera looks (flat on the ground),
-        // so W is always "up on the screen", no matter where the camera is.
+        // W/S  -> forward/back
+        // A/D -> left/right
+        // "Forward" = the way the camera looks ,
+        // so W is always "up on the screen", no matter where the camera is
         Vector3 forward = Vector3.forward;
         Vector3 right = Vector3.right;
         if (cameraTransform != null)
@@ -98,13 +90,13 @@ public class PlayerInputController : MonoBehaviour
 
         Vector3 direction = right * move.x + forward * move.y;
 
-        // Diagonals (W+D) would be faster without this
+       
         if (direction.magnitude > 1f)
         {
             direction.Normalize();
         }
 
-        // Set the speed on X and Z, but keep the current Y speed (so gravity still works)
+       
         rb.linearVelocity = new Vector3(direction.x * speed, rb.linearVelocity.y, direction.z * speed);
 
         bool isWalking = direction.sqrMagnitude > 0.01f;
@@ -119,22 +111,21 @@ public class PlayerInputController : MonoBehaviour
         // Stop bumps against walls from making the player spin
         rb.angularVelocity = Vector3.zero;
 
-        // Tell the Animator: idle <-> walk (like SetBool("Walk_Anim") in the L2_6 slides)
+        // Tell the Animator: idle <-> walk 
         if (animator != null)
         {
             animator.SetBool("isWalking", isWalking);
         }
     }
 
-    // ---------- Input System message (from the Player Input component) ----------
-
+    
     // Action "Move" (WASD) -> Unity calls OnMove
     public void OnMove(InputValue value)
     {
         move = value.Get<Vector2>();
     }
 
-    // ---------- Death and new day ----------
+    //Death and new day 
 
     // Called when the monster catches the player (LevelController.OnPlayerCaught)
     public void Die()

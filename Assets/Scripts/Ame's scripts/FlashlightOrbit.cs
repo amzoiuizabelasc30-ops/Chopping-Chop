@@ -1,26 +1,25 @@
 using UnityEngine;
 
-// =====================================================================
+
 // FlashlightOrbit
-// ---------------------------------------------------------------------
-// Keeps the flashlight on the side of the player it is pointing to,
-// like a hand holding it out. This way the beam never starts INSIDE the
-// player's body, so the player doesn't block the light with his shadow.
-//
-// Put this on the same object as the Flashlight script (the Spot Light,
-// child of Player). It doesn't change the Flashlight script at all:
+
+// Keeps the flashlight on the side of the player it is pointing to
+//  This way the beam never starts INSIDE the player's body, 
+// so the player doesn't block the light with his shadow.
+
 // Flashlight decides WHERE to point (the mouse), this script only moves
 // the light around the player to match that direction.
-// =====================================================================
 
-// Runs AFTER the other scripts (higher number = later), so we use the
+
+// Runs AFTER the other scripts , so we use the
 // direction the Flashlight script has just chosen this frame.
+
 [DefaultExecutionOrder(100)]
 public class FlashlightOrbit : MonoBehaviour
 {
     [SerializeField] Transform player;      // left empty = the parent (Player)
     [SerializeField] float height = 1.5f;   // hand height above the player's feet
-    [SerializeField] float distance = 0.8f; // how far from the player's center (bigger than the body)
+    [SerializeField] float distance = 0.8f; // how far from the player's center 
 
     void Awake()
     {
