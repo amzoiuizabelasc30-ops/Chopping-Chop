@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-/// Put this on a Spot Light that is a child of the player (so it moves with the player).
+/// On a Spot Light that is a child of the player (so it moves with the player).
 /// It points towards the mouse cursor. F turns it on/off.
 /// The monster asks IsInBeam(...) to know if it's being lit up.
 
@@ -27,7 +27,7 @@ public class Flashlight : MonoBehaviour
     [Tooltip("Extra degrees of 'forgiveness' so the beam doesn't have to hit the monster perfectly.")]
     public float extraAngle = 5f;
 
-    [Tooltip("Things that block the beam (e.g. trees, walls). 'Nothing' = the beam goes through everything.")]
+    [Tooltip("Things that block the beam (ex: trees, walls). 'Nothing' = the beam goes through everything.")]
     public LayerMask blockingLayers = 0;
 
     [Tooltip("Optional click sound.")]
@@ -70,10 +70,11 @@ public class Flashlight : MonoBehaviour
         flatDir.y = 0f;
         if (flatDir.sqrMagnitude < 0.01f) return; // mouse right on the player: keep the old direction
 
-        Quaternion target = Quaternion.LookRotation(flatDir) * Quaternion.Euler(tiltDown, 0f, 0f);
+        // The flashlight's aim at the mouse
+        Quaternion target = Quaternion.LookRotation(flatDir) * Quaternion.Euler(tiltDown, 0f, 0f); // where the light should point
         transform.rotation = turnSpeed <= 0f
             ? target
-            : Quaternion.Slerp(transform.rotation, target, turnSpeed * Time.deltaTime);
+            : Quaternion.Slerp(transform.rotation, target, turnSpeed * Time.deltaTime); // turn on the light
     }
 
     public void Toggle() => SetOn(!IsOn);

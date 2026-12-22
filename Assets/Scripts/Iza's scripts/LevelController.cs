@@ -62,7 +62,7 @@ public class LevelController : MonoBehaviour
     [Header("Player")]
     [Tooltip("Left empty = finds the object tagged 'Player'.")]
     public Transform player;
-    [Tooltip("Where the player is placed at the start of every day (e.g. the camp's spawn point).")]
+    [Tooltip("Where the player is placed at the start of every day (ex: the camp's spawn point).")]
     public Transform playerSpawnPoint;
 
     [Header("Caught by the monster")]
@@ -77,7 +77,7 @@ public class LevelController : MonoBehaviour
     public Key debugRestartKey = Key.R;
 
     // Read-only info for other scripts/UI
-    public int CurrentDay { get; private set; } // 1, 2, 3...
+    public int CurrentDay { get; private set; } // 1, 2, 3, 4, 5
     public int TreesChopped { get; private set; }
     public bool IsNight { get; private set; }
     public bool GameWon { get; private set; }

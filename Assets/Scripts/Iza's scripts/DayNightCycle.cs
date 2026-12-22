@@ -2,8 +2,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-/// Changes the lighting from day to night when LevelController says night has started,
-/// and back to day when a new day starts.
+/// Changes the lighting from day to night when LevelController says night has started, and back to day when a new day starts.
 /// Put it on an empty GameObject called "DayNightCycle" and drag the Directional Light into "Sun".
 /// Nothing here is saved into the scene: all changes happen only while playing.
 
