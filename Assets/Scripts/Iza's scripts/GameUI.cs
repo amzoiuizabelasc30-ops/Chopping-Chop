@@ -2,6 +2,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using TMPro;
+using UnityEngine.InputSystem;
 
 /// All the on-screen UI for the game.
 /// It only LISTENS to LevelController, so nobody else has to call it.
@@ -148,6 +149,11 @@ public class GameUI : MonoBehaviour
     
     // Buttons (hook these up in the Button's On Click list)
 
+    void Update()
+    {
+        if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+            QuitGame();
+    }
     public void RestartGame()
     {
         Time.timeScale = 1f;
