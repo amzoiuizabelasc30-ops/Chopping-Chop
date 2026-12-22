@@ -46,6 +46,7 @@ public class PlayerInputController : MonoBehaviour
     }
 
     // Listen to the LevelController events
+    void OnEnable()
     {
         LevelController.OnPlayerCaught += Die;
         LevelController.OnDayStarted += HandleDayStarted;
