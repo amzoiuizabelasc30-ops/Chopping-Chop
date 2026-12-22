@@ -5,11 +5,10 @@ using UnityEngine.AI;
 /// - Hidden during the day; appears (jump animation) when night starts.
 /// - Chases the player when they come within range (range + speed change per day).
 /// - Attacks when close. If the hit lands, the day restarts.
-/// - Freezes (like a statue) when the flashlight shines on it, then walks away for a moment.
+/// - Freezes (like a statue) when the flashlight shines on it, then walks away for a moment (optional, not in the final version).
 ///
 /// Setup: Monster (this script + NavMeshAgent) -> child: the monster model with an Animator.
-/// Animator parameters used: Speed (Float), Fleeing (Bool), Attack (Trigger), Appear (Trigger),
-/// and optionally AnimSpeed (Float).
+/// Animator parameters used: Speed (Float), Fleeing (Bool), Attack (Trigger), Appear (Trigger), and AnimSpeed (Float).
 
 [RequireComponent(typeof(NavMeshAgent))]
 public class MonsterAI : MonoBehaviour
@@ -126,7 +125,7 @@ public class MonsterAI : MonoBehaviour
         }
         if (flashlight == null) flashlight = FindFirstObjectByType<Flashlight>();
 
-        // No LevelController in the scene (e.g. a quick test scene): just hunt straight away.
+        // No LevelController in the scene (ex: a quick test scene): just hunt straight away.
         if (LevelController.Instance == null)
         {
             activeToday = true;
@@ -235,7 +234,7 @@ public class MonsterAI : MonoBehaviour
                 break;
 
             case State.Fleeing:
-                if (stateTimer >= fleeDuration) ChangeState(State.Idle);   // then it comes back for you...
+                if (stateTimer >= fleeDuration) ChangeState(State.Idle);   // then it comes back for the player
                 break;
 
             case State.Returning:
